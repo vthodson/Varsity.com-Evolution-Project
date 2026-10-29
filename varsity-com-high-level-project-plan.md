@@ -76,7 +76,7 @@ Dates, sequencing, dependencies, and delivery progress are maintained in Jira: [
   - Organic traffic to Knowledge Hub, Events, Cheer, Dance, Yearbook, and Performing Arts
   - Accessibility, performance, and Core Web Vitals
 
-## Phase 1 Current Working Scope
+## High-Level Phase 1 Scope
 
 1. Implementation of a headless CMS
 2. New visual and experience design
@@ -86,9 +86,10 @@ Phase 1 Scope includes:
 
 - Modern, headless CMS with structured content schema, governance, reusable components, and marketer-friendly publishing workflows.
 - New information architecture, navigation, customer journeys, visual design system, and responsive front-end experience.
-- Migration and modernization of the current Varsity.com content and core site areas.
-- Required integrations and handoffs across the current and possibly new Varsity.com ecosystem.
-- Technical foundation for future integrations and for search, chatbot/AI discoverability, analytics, SEO, accessibility, performance, redirects, and content governance.
+- Migration and modernization or archive of current Varsity.com content.
+- Addition of new strategic content.
+- Required integrations and handoffs across the current (and possibly new) Varsity.com ecosystem.
+- Technical foundation for future integrations plus a foundation for search, chatbot/AI discoverability, analytics, SEO, accessibility, performance, redirects, and content governance.
 - Vendor-supported discovery validation, design, build, migration, and launch planning, with internal ownership after implementation and post-launch support periods.
 
 ## Phase II Scope
