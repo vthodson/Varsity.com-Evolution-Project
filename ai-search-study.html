@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Varsity.com Search Study</title>
+  <link rel="stylesheet" href="project-hub.css">
+  <style>
+    :root {
+      --study-bg: #eff3f8;
+      --study-navy: #10243b;
+      --study-blue: #1d5f91;
+      --study-muted: #4e6073;
+      --study-line: #d4dfeb;
+    }
+    body { background: var(--study-bg); color: var(--study-navy); }
+    .study-bar {
+      padding: 16px clamp(18px, 5vw, 64px);
+      background: var(--study-navy);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .study-bar strong { font-size: 1.12rem; }
+    .study-bar a { text-underline-offset: .2em; font-size: .9rem; }
+    .study-wrap { width: min(100% - 32px, 720px); margin: clamp(28px, 6vw, 64px) auto; }
+    .preview-note {
+      margin: 0 0 20px;
+      border-left: 3px solid var(--study-blue);
+      padding-left: 12px;
+      color: var(--study-muted);
+      font-size: .9rem;
+    }
+    .study-card {
+      background: white;
+      border: 1px solid var(--study-line);
+      border-radius: 16px;
+      padding: clamp(20px, 6vw, 46px);
+      box-shadow: 0 16px 42px #10243b0d;
+    }
+    .study-card h1 { margin: 0 0 12px; font-size: clamp(1.75rem, 5vw, 2.65rem); line-height: 1.12; }
+    .study-card p { margin: 0 0 18px; }
+    .study-muted { color: var(--study-muted); }
+    .study-progress { margin-bottom: 20px; }
+    .study-progress p { margin-bottom: 6px; font-size: .9rem; font-weight: 700; }
+    progress { width: 100%; height: 8px; border: 0; accent-color: var(--study-blue); }
+    .profile-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .field { margin: 16px 0 0; }
+    .profile-fields .field { margin: 0; }
+    label { display: block; margin-bottom: 6px; font-weight: 700; }
+    select, textarea {
+      width: 100%;
+      border: 1px solid #9eafc1;
+      border-radius: 8px;
+      padding: 11px 12px;
+      color: inherit;
+      background: #fff;
+      font: inherit;
+    }
+    textarea { min-height: 112px; resize: vertical; }
+    .situation {
+      padding: 16px 18px;
+      background: #edf5fb;
+      border-radius: 9px;
+      border-left: 3px solid #5c9eca;
+    }
+    .study-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
+    .study-button {
+      border: 1px solid var(--study-blue);
+      border-radius: 8px;
+      min-height: 44px;
+      padding: 10px 16px;
+      color: #fff;
+      background: var(--study-blue);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .study-button.secondary { color: var(--study-navy); background: #fff; border-color: #9eafc1; }
+    .study-button:hover { filter: brightness(.94); }
+    :focus-visible { outline: 3px solid #3587bd; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 500px) {
+      .profile-fields { grid-template-columns: 1fr; }
+      .study-actions > .study-button { flex: 1 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="study-bar">
+    <strong>Varsity.com</strong>
+    <a href="ai-search-test-plan.html">Test plan</a>
+  </header>
+  <main class="study-wrap">
+    <p class="preview-note"><strong>Review preview.</strong> Responses stay in this tab unless you download them. Use sample details for your review.</p>
+    <section class="study-card" aria-labelledby="study-title">
+      <div class="study-progress" id="progress-box" hidden>
+        <p id="progress-label"></p>
+        <progress id="study-progress" max="4" value="0" aria-labelledby="progress-label"></progress>
+      </div>
+      <form id="study-form" autocomplete="off">
+        <h1 id="study-title" tabindex="-1">Help us improve Varsity.com search</h1>
+        <p id="study-description">You’ll see four situations. For each one, type what you’d enter on Varsity.com and tell us what you’d want to find. Set aside about 15–20 minutes.</p>
+        <div id="profile" class="profile-fields">
+          <div class="field">
+            <label for="role">Your role for this study</label>
+            <select id="role" name="role" required>
+              <option value="">Select your role</option>
+              <option value="parent">Parent or guardian</option>
+              <option value="coach">Coach or gym lead</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sport">Activity</label>
+            <select id="sport" name="sport" required>
+              <option value="">Select an activity</option>
+              <option value="cheer">Cheer</option>
+              <option value="dance">Dance</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="program">Program type</label>
+            <select id="program" name="program" required>
+              <option value="">Select a program</option>
+              <option value="school">School</option>
+              <option value="all-star">All Star</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="experience">Experience with this program type</label>
+            <select id="experience" name="experience" required>
+              <option value="">Select your experience</option>
+              <option value="first-season">First season</option>
+              <option value="returning">Returning season</option>
+            </select>
+          </div>
+        </div>
+        <div id="scenario-fields" hidden>
+          <p class="situation" id="situation"></p>
+          <div class="field" id="query-field">
+            <label id="query-label" for="query">How can we help?</label>
+            <textarea id="query" maxlength="1000" aria-describedby="situation"></textarea>
+          </div>
+          <div id="expectation-fields" hidden>
+            <div class="field">
+              <label for="expected">What would you want the site to give you?</label>
+              <textarea id="expected" maxlength="1000"></textarea>
+            </div>
+            <div class="field">
+              <label for="next-step">What would you do if you got what you needed?</label>
+              <textarea id="next-step" maxlength="1000"></textarea>
+            </div>
+          </div>
+        </div>
+        <div id="closing-fields" hidden>
+          <div class="field">
+            <label for="real-need">Think of something coming up. What would you type into Varsity.com? <span class="study-muted">(optional)</span></label>
+            <textarea id="real-need" maxlength="1000"></textarea>
+          </div>
+          <div class="field">
+            <label for="hesitation">Was there anything you wanted to ask but weren’t sure the search could handle? <span class="study-muted">(optional)</span></label>
+            <textarea id="hesitation" maxlength="1000"></textarea>
+          </div>
+        </div>
+        <div class="study-actions">
+          <button type="submit" id="continue" class="study-button">Start study</button>
+          <button type="button" id="back" class="study-button secondary" hidden>Back</button>
+          <button type="button" id="download" class="study-button" hidden>Download test responses</button>
+          <button type="button" id="restart" class="study-button secondary" hidden>Start another test</button>
+        </div>
+        <noscript><p>This study requires JavaScript to display the situations and export responses.</p></noscript>
+      </form>
+    </section>
+  </main>
+  <script>
+    "use strict";
+
+    const scenarios = {
+      parentCompetition: {
+        id: "P1", area: "competition",
+        prompt: "Your athlete’s team is going to CHEERSPORT Nationals in Atlanta. Two relatives are coming just for the day, and they want to know how to plan their visit."
+      },
+      parentSchoolCheerCompetition: {
+        id: "P1-school-cheer", area: "competition",
+        prompt: "Your athlete’s school cheer team is competing at a UCA regional next month. Two relatives are coming just for the day, and they want to know how to plan their visit."
+      },
+      parentDanceCompetition: {
+        id: "P5", area: "competition",
+        prompt: "Your dancer’s school team is competing at a UDA regional. It’s your first dance competition, and another family would like to come with you. You’re figuring out what to share with them."
+      },
+      parentAllStarDanceCompetition: {
+        id: "P5-all-star", area: "competition",
+        prompt: "Your dancer’s All Star team is competing next month. It’s your first dance competition, and another family would like to come with you. You’re figuring out what to share with them."
+      },
+      parentCamp: {
+        id: "P3", area: "camp",
+        prompt: "Your athlete’s team is going to its first overnight camp. Your family has a conflict on one of the days, and you’re trying to figure out what that means for your athlete. You only have the camp name from the coach’s message."
+      },
+      parentUniform: {
+        id: "P6", area: "uniform",
+        prompt: "Your athlete lost the skirt that matches the team’s uniform. The team performs in two weeks, and you have an old photo and the team name. You’re trying to figure out what to do."
+      },
+      parentCheerShop: {
+        id: "P4-cheer", area: "retail",
+        prompt: "Your athlete needs a new pair of white cheer shoes for next weekend. Their everyday sneakers are a youth size 3, and you have about $100 to spend."
+      },
+      parentDanceShop: {
+        id: "P4-dance", area: "retail",
+        prompt: "Your dancer needs tan jazz shoes for a performance next weekend. They’re between sizes, and you’d like to stay under $75."
+      },
+      coachAllStarCheerCompetition: {
+        id: "C1", area: "competition",
+        prompt: "Your team is going to CHEERSPORT Nationals in Atlanta. You need to send one message to athletes and families so everyone knows where to be and what to do."
+      },
+      coachCompetition: {
+        id: "C4", area: "competition",
+        prompt: "You coach a newer team. You can take one trip this fall within about three hours, and you’d like to keep open the possibility of competing later in the season."
+      },
+      coachSchoolCamp: {
+        id: "C2", area: "camp",
+        prompt: "You coach a first-year middle school team near Nashville. Families can travel about two hours, your team is available in June, and most athletes are new. You’re deciding what to do this summer."
+      },
+      coachAllStarCamp: {
+        id: "C7", area: "camp",
+        prompt: "Your newer All Star athletes need more time to work on fundamentals before the season, but an overnight trip is difficult for families. You’re looking for options for your gym."
+      },
+      coachSchoolUniform: {
+        id: "C3", area: "school-uniform",
+        prompt: "You coach a high school team. You need navy uniforms for your first performance in October, but you won’t know your final roster until after tryouts. You’re figuring out how to get started."
+      },
+      coachAllStarUniform: {
+        id: "C6", area: "all-star-uniform",
+        prompt: "Your gym wants a new competition look across two squads. One squad already has matching pieces you’d like to reuse, and you have new athletes to fit before your first competition in November."
+      },
+      coachCheerShop: {
+        id: "C8-cheer", area: "retail",
+        prompt: "You told families to buy the same white cheer shoe before the first performance. Some athletes wear youth sizes and some wear adult sizes. Families will place their own orders, and you want something you can send them."
+      },
+      coachDanceShop: {
+        id: "C8-dance", area: "retail",
+        prompt: "You told families to buy the same tan jazz shoe before the first performance. Some athletes wear youth sizes and some wear adult sizes. Families will place their own orders, and you want something you can send them."
+      }
+    };
+
+    const byId = (id) => document.getElementById(id);
+    const form = byId("study-form");
+    const title = byId("study-title");
+    const description = byId("study-description");
+    const intro = description.textContent;
+    const profileFields = byId("profile");
+    const scenarioFields = byId("scenario-fields");
+    const queryField = byId("query-field");
+    const expectationFields = byId("expectation-fields");
+    const closingFields = byId("closing-fields");
+    const profileInputs = Array.from(profileFields.querySelectorAll("select"));
+    const query = byId("query");
+    const expected = byId("expected");
+    const nextStep = byId("next-step");
+    const realNeed = byId("real-need");
+    const hesitation = byId("hesitation");
+    const parameters = new URLSearchParams(window.location.search);
+    const opening = parameters.get("opening") === "looking"
+      ? "What are you looking for?"
+      : "How can we help?";
+
+    let profile;
+    let tasks = [];
+    let responses = [];
+    let taskIndex = 0;
+    let stage = "intro";
+
+    function chooseTasks({ role, program, sport }) {
+      let assignments;
+      if (role === "parent") {
+        const competition = sport === "dance"
+          ? (program === "school" ? scenarios.parentDanceCompetition : scenarios.parentAllStarDanceCompetition)
+          : (program === "school" ? scenarios.parentSchoolCheerCompetition : scenarios.parentCompetition);
+        assignments = [
+          competition,
+          scenarios.parentCamp,
+          scenarios.parentUniform,
+          sport === "dance" ? scenarios.parentDanceShop : scenarios.parentCheerShop
+        ];
+      } else {
+        assignments = [
+          program === "all-star" && sport === "cheer" ? scenarios.coachAllStarCheerCompetition : scenarios.coachCompetition,
+          program === "all-star" ? scenarios.coachAllStarCamp : scenarios.coachSchoolCamp,
+          program === "all-star" ? scenarios.coachAllStarUniform : scenarios.coachSchoolUniform,
+          sport === "dance" ? scenarios.coachDanceShop : scenarios.coachCheerShop
+        ];
+      }
+
+      const requestedStart = parameters.get("first");
+      const start = { competition: 0, camp: 1, uniform: 2, retail: 3 };
+      const offset = Object.hasOwn(start, requestedStart) ? start[requestedStart] : 0;
+      return [...assignments.slice(offset), ...assignments.slice(0, offset)];
+    }
+
+    function showStage(nextStage, focus = true) {
+      stage = nextStage;
+      const onTask = stage === "query" || stage === "expectation";
+      profileFields.hidden = stage !== "intro";
+      for (const input of profileInputs) input.disabled = stage !== "intro";
+      scenarioFields.hidden = !onTask;
+      queryField.hidden = stage !== "query";
+      query.disabled = stage !== "query";
+      query.required = stage === "query";
+      expectationFields.hidden = stage !== "expectation";
+      expected.disabled = nextStep.disabled = stage !== "expectation";
+      expected.required = nextStep.required = stage === "expectation";
+      closingFields.hidden = stage !== "closing";
+      realNeed.disabled = hesitation.disabled = stage !== "closing";
+      byId("progress-box").hidden = !onTask;
+      byId("back").hidden = stage === "intro" || stage === "done";
+      byId("continue").hidden = stage === "done";
+      byId("download").hidden = byId("restart").hidden = stage !== "done";
+
+      if (onTask) {
+        const task = tasks[taskIndex];
+        const answer = responses[taskIndex];
+        byId("progress-label").textContent = `Situation ${taskIndex + 1} of ${tasks.length}`;
+        byId("study-progress").value = taskIndex + (stage === "expectation" ? 0.5 : 0);
+        byId("situation").textContent = task.prompt;
+        byId("query-label").textContent = opening;
+        query.value = answer.query;
+        expected.value = answer.expected;
+        nextStep.value = answer.nextStep;
+      }
+
+      const copy = {
+        intro: ["Help us improve Varsity.com search", intro, "Start study"],
+        query: ["What would you search for?", "Type what you’d enter on Varsity.com, in your own words. Leave out names and personal details.", "Continue"],
+        expectation: ["What would help you?", "", "Next"],
+        closing: ["One last thing", "Tell us about a need of your own if you’d like.", "Finish test"],
+        done: ["Test complete", "You can download your sample responses to review what the form captured.", ""]
+      }[stage];
+
+      title.textContent = copy[0];
+      description.textContent = copy[1];
+      description.hidden = !copy[1];
+      byId("continue").textContent = copy[2];
+
+      if (focus) {
+        title.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function validateText(inputs) {
+      for (const input of inputs) {
+        if (input.value.trim()) continue;
+        input.setCustomValidity("Enter a response to continue.");
+        input.reportValidity();
+        return false;
+      }
+      return true;
+    }
+
+    function saveTask() {
+      if (stage === "query") responses[taskIndex].query = query.value;
+      if (stage === "expectation") {
+        responses[taskIndex].expected = expected.value;
+        responses[taskIndex].nextStep = nextStep.value;
+      }
+    }
+
+    for (const input of [query, expected, nextStep]) {
+      input.addEventListener("input", () => input.setCustomValidity(""));
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (stage === "intro") {
+        const updated = Object.fromEntries(new FormData(form));
+        if (!profile || ["role", "sport", "program"].some((key) => profile[key] !== updated[key])) {
+          tasks = chooseTasks(updated);
+          responses = tasks.map(() => ({ query: "", expected: "", nextStep: "" }));
+        }
+        profile = updated;
+        taskIndex = 0;
+        showStage("query");
+      } else if (stage === "query" && validateText([query])) {
+        saveTask();
+        showStage("expectation");
+      } else if (stage === "expectation" && validateText([expected, nextStep])) {
+        saveTask();
+        taskIndex++;
+        showStage(taskIndex < tasks.length ? "query" : "closing");
+      } else if (stage === "closing") {
+        showStage("done");
+      }
+    });
+
+    byId("back").addEventListener("click", () => {
+      saveTask();
+      if (stage === "expectation") {
+        showStage("query");
+      } else if (stage === "query" && taskIndex > 0) {
+        taskIndex--;
+        showStage("expectation");
+      } else if (stage === "query") {
+        showStage("intro");
+      } else if (stage === "closing") {
+        taskIndex = tasks.length - 1;
+        showStage("expectation");
+      }
+    });
+
+    byId("download").addEventListener("click", () => {
+      const exportData = {
+        mode: "review",
+        participant: profile,
+        opening,
+        responses: tasks.map((task, index) => ({ order: index + 1, ...task, ...responses[index] })),
+        realNeed: realNeed.value,
+        hesitation: hesitation.value
+      };
+      const blob = new Blob([JSON.stringify(exportData, null, 2) + "\n"], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `varsity-search-test-${profile.role}.json`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    byId("restart").addEventListener("click", () => {
+      form.reset();
+      for (const input of [query, expected, nextStep]) input.setCustomValidity("");
+      profile = undefined;
+      tasks = [];
+      responses = [];
+      taskIndex = 0;
+      showStage("intro");
+    });
+
+    for (const input of profileInputs) {
+      const value = parameters.get(input.name);
+      if (Array.from(input.options).some((option) => option.value === value)) input.value = value;
+    }
+    showStage("intro", false);
+  </script>
+</body>
+</html>
