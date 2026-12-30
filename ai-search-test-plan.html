@@ -38,7 +38,7 @@
   </nav>
 <main id="main-content" class="section-inner review-plan"><section id="varsitycom-ai-search-research-plan" class="level1">
 <h1>Varsity.com AI search research plan</h1>
-<p><strong>Try the self-guided study.</strong> <a href="ai-search-study.html?role=parent">Review the parent form</a> or <a href="ai-search-study.html?role=coach">review the coach form</a>. Both review paths let you download sample responses.</p>
+<p><strong>Try the search prototype.</strong> <a href="ai-search-study.html?role=parent">Open the parent prototype</a> or <a href="ai-search-study.html?role=coach">open the coach prototype</a>. Download a sample session log from either path.</p>
 <section id="what-this-study-should-tell-us" class="level2">
 <h2>What this study should tell us</h2>
 <p>Learn what parents and coaches independently type or ask when Varsity.com invites them to describe a situation. Observe what context they volunteer, what they ask next, and where they expect to go for an answer or action. Use the findings to define what the CMS must store, what needs to be connected across brands or offerings, and which official Varsity pages search should surface.</p>
@@ -47,7 +47,7 @@
 <section id="participants-and-format" class="level2">
 <h2>Participants and format</h2>
 <ul>
-<li><strong>12 initial responses, about 15–20 minutes each.</strong> Invite six parents and six coaches to complete the study on their own time by a stated deadline. Use a private form shared with recruited participants. Among parents, include both first-season and returning families, school and All Star programs, and cheer and dance. Recruit three school coaches and three All Star coaches or gym leads. Within each coach group, include cheer and dance and recruit people who have helped choose or order team uniforms. Include coaches who have selected or are selecting camps.</li>
+<li><strong>12 initial responses, about 15–20 minutes each.</strong> Invite six parents and six coaches to use the search prototype on their own time by a stated deadline. Use private study links shared with recruited participants. Among parents, include both first-season and returning families, school and All Star programs, and cheer and dance. Recruit three school coaches and three All Star coaches or gym leads. Within each coach group, include cheer and dance and recruit people who have helped choose or order team uniforms. Include coaches who have selected or are selecting camps.</li>
 <li><strong>Four situations per participant.</strong> Start with a provided situation before showing examples or describing AI capabilities. Rotate which area comes first, including retail or uniforms as the first task for some participants. After the provided situations, ask for one real upcoming need in the participant’s own words.</li>
 <li>Balance initial exposure to <strong>“How can we help?”</strong> and <strong>“What are you looking for?”</strong> within each audience. Keep the interface and task wording identical across versions. Treat differences as qualitative clues. If the team wants to test <strong>“Ask us anything,”</strong> show it on the final screen and ask what people would expect it to handle.</li>
 <li>Capture the first query exactly as entered, before any examples, answers, or suggested terms appear. Ask participants to leave out names of athletes and any personal contact or order details.</li>
@@ -81,7 +81,7 @@
 </section>
 <section id="show-participants-the-situation-only" class="level2">
 <h2>Show participants the situation only</h2>
-<p>Copy only the participant prompt into the form. Use the remaining columns to code the responses and prepare a future prototype. Where an event is named, the prompt supplies it as context.</p>
+<p>Show only the participant prompt beside the search box. Use the remaining columns to code responses and build out the prototype’s source catalog. Where an event is named, the prompt supplies it as context.</p>
 <section id="parents" class="level3">
 <h3>Parents</h3>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Parents"><table>
@@ -201,16 +201,17 @@
 </section>
 <section id="self-guided-study-flow" class="level2">
 <h2>Self-guided study flow</h2>
-<p>Start with a form. The first round measures what people would ask and what they expect back. It can run while the search prototype is still being designed.</p>
+<p>Use the search prototype for this round. Keep the task prompt visible beside the search box and record the first query before any answer or suggested result appears.</p>
 <ol type="1">
-<li><strong>Introduction.</strong> “We’re exploring how Varsity.com could help you find things. For each situation, type exactly what you’d enter on the website. Use as many or as few words as you normally would.” Collect role, school or All Star, sport, and experience level.</li>
-<li><strong>Four scenario cards.</strong> Show one assigned situation at a time with the study’s opening line above an empty text box. Under each scenario, capture the exact first query. On the next screen, ask “What would you want the site to give you?” and “What would you do if you got what you needed?” Use free-text answers. Keep example searches and expected destinations out of the form.</li>
-<li><strong>One real question.</strong> “Think of something coming up that you’d actually want Varsity to help you with. What would you type?” Give participants a skip option when they have no upcoming need.</li>
-<li><strong>Close.</strong> Ask “Was there anything you wanted to ask but weren’t sure this search could handle?” If testing alternate opening lines, show them here. Check response counts across all five coverage areas before closing the study.</li>
+<li><strong>Start with an assigned link.</strong> Pick the parent or coach path and set the participant’s activity and program. Assign the opening line and starting scenario before sharing the link. Tell participants to use sample names and leave out order details and other personal information.</li>
+<li><strong>Four situations.</strong> Participants read the situation, type a search, and try follow-ups or open official results. They can indicate whether they found what they needed and can skip a situation if they have no question. The next situation starts with an empty search.</li>
+<li><strong>One real need.</strong> After four situations, offer the open search screen to capture an upcoming need in the participant’s own words.</li>
+<li><strong>Collect and review.</strong> For preview review, download a sample session log. Before participant recruitment, choose an approved internal intake location. Participants can submit their downloaded log there, or the team can connect the prototype to approved central storage.</li>
 </ol>
-<section id="optional-self-guided-prototype-round" class="level3">
-<h3>Optional self-guided prototype round</h3>
-<p>Once the team has a working search prototype, send a second link with a comparable new situation. Let parents and coaches complete it at their own pace. Log the first query, clarification or follow-up, result click, and whether they say they found enough to move forward. If they leave without clicking, offer a short exit question about what was missing. Use this round to test relevance and handoffs. Form responses measure stated expectations and provide candidate queries. The prototype round shows what people do when an answer or result is available.</p>
+<section id="research-log-and-analysis" class="level3">
+<h3>Research log and analysis</h3>
+<p>The review build keeps the log in the browser tab and downloads it as JSON. It records a random session ID, audience, activity, program, opening line, scenario order, exact queries, result IDs shown, link clicks, and the optional outcome. The visit to the official site is a handoff. The prototype can record the link click, and the participant can indicate whether they found what they needed.</p>
+<p>Keep one row per query for analysis, using <strong>session ID + attempt + scenario + query number</strong> to preserve the sequence. Tag each query by need and record whether its answer depends on an event, an offering, a policy or a live field. Track which required areas each audience completed so patterns aren’t based on a single path. Keep raw research logs in the approved intake location. Use GA4’s existing aggregate figures for baseline context.</p>
 </section>
 <section id="prototype-response-rules" class="level3">
 <h3>Prototype response rules</h3>
@@ -254,7 +255,7 @@
 </div></section>
 <section id="turn-observations-into-launch-requirements" class="level2">
 <h2>Turn observations into launch requirements</h2>
-<p>After the round, compare parents and coaches on <strong>first questions, details volunteered, expected answers, and stated next steps</strong>. If you run the prototype round, compare actual follow-ups and destination choices as well. Share verbatim examples within each audience. Record counts with their denominators if useful, such as “4 of 6 parents,” and treat them as observations from this round.</p>
+<p>After the round, compare parents and coaches on <strong>first questions, details volunteered, follow-ups, link choices, and whether they found what they needed</strong>. Use observed clicks and self-reported outcomes together. A click alone does not establish that the destination solved the need. Share verbatim examples within each audience. Record counts with their denominators if useful, such as “4 of 6 parents,” and treat them as observations from this round.</p>
 <p>Translate each observed need into a requirement with the <strong>facts required, CMS fields or relationships, official destination, source owner, and behavior when a fact is unavailable</strong>. Keep one-off critical accuracy issues visible alongside recurring questions.</p>
 <p>For example, if parents combine a performance time with ticket planning and coaches combine the performance order with team logistics, define a shared <strong>event-edition record</strong> with a block schedule, performance-order status, ticketing, and separately labeled team and spectator guidance. The launch test should check the correct year and verify that a pending performance order produces a clear status and official link. For apparel and the store, use three launch checks:</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Turn observations into launch requirements"><table>
@@ -290,7 +291,7 @@
 <p><strong>GA4:</strong> An annual sample of Varsity.com search-result page titles informed the competition scenarios. Recurring topics included results, scores, tickets, parking, and photos. Page titles and views can help identify topics to explore. They cannot establish a visitor’s role, the event edition they meant, or whether they found an answer. Camp, apparel, and store scenarios draw from the project’s scope and Varsity’s public offerings.</p>
 <p><strong>Varsity.com preparation sources:</strong> <a href="https://www.varsity.com/cs/cs-2/nationals/">CHEERSPORT Nationals</a>, <a href="https://www.varsity.com/news/results-2026-jamfest-cheer-super-nationals-scores/">2026 JAMfest results</a>, <a href="https://www.varsity.com/news/insider-info-2027-jamfest-cheer-super-nationals/">2027 JAMfest event preview</a>, <a href="https://www.varsity.com/uca/school/camps/types/">UCA camp types</a>, <a href="https://www.varsity.com/uca/school/camps/types/junior-high/">UCA Junior High Camp</a>, <a href="https://www.varsity.com/school/spirit-fashion/dance/">Varsity Spirit Fashion Dance</a>, <a href="https://www.varsity.com/school/spirit-fashion/consult-resources/">Varsity Spirit Fashion consult resources</a>, and <a href="https://www.varsity.com/coachresource-cheer/">Cheer coach resources</a>. Recheck each source and freeze the edition and published status before showing answers in a prototype.</p>
 <p><strong>Added preparation sources:</strong> <a href="https://www.varsity.com/uda/school/">UDA school competitions and camps</a>, <a href="https://www.varsity.com/uda/school/camps/types/day-camp/">UDA Day Camp</a>, <a href="https://www.varsity.com/school/spirit-fashion/vsfuniforms/">School team uniform consultations</a>, <a href="https://www.varsity.com/all-star/all-star-fashion/vasfuniforms/">All Star Fashion uniforms</a>, <a href="https://www.varsity.com/all-star/all-star-fashion/vasf-dance-collection/">All Star Fashion dance collection</a>, <a href="https://shop.varsity.com/collections/all-star-uniforms">Varsity Shop All Star uniform collection</a>, <a href="https://shop.varsity.com/collections/shoes">Varsity Shop cheer and dance shoes</a>, <a href="https://shop.varsity.com/pages/sizing-information">Varsity Shop sizing</a>, <a href="https://shop.varsity.com/pages/shipping-and-handling">Shipping</a>, and <a href="https://shop.varsity.com/pages/returns-exchanges">Returns and exchanges</a>. Verify the product variant and policy before showing it in a prototype.</p>
-<p><strong>Study setup:</strong> The situations are proposed test prompts. The budget, dates, travel limits, and family constraints are scenario details. Send the form to one parent and one coach to try on their own first. Check for unclear instructions, mobile usability, answer leakage, and whether the timing estimate holds.</p>
+<p><strong>Study setup:</strong> The situations are proposed test prompts. The budget, dates, travel limits, and family constraints are scenario details. Send the form to one parent and one coach to try on their own first. Check for unclear instructions, mobile usability, answer leakage, the export, and whether the timing estimate holds.</p>
 </section>
 </section>
 </main>
