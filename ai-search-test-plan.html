@@ -38,7 +38,7 @@
   </nav>
 <main id="main-content" class="section-inner review-plan"><section id="varsitycom-ai-search-research-plan" class="level1">
 <h1>Varsity.com AI search research plan</h1>
-<p><strong>Try the search prototype.</strong> <a href="ai-search-study.html?role=parent">Open the parent prototype</a> or <a href="ai-search-study.html?role=coach">open the coach prototype</a>. Download a sample session log from either path.</p>
+<p><strong>Try the search prototype.</strong> <a href="ai-search-study.html?role=parent">Open the parent prototype</a> or <a href="ai-search-study.html?role=coach">open the coach prototype</a>. For review, use the <a href="ai-search-study.html?role=parent&amp;sample=1">parent sample</a> or <a href="ai-search-study.html?role=coach&amp;sample=1">coach sample</a>. Open the <a href="ai-search-responses.html">research workbook</a> to see saved rows.</p>
 <section id="what-this-study-should-tell-us" class="level2">
 <h2>What this study should tell us</h2>
 <p>Learn what parents and coaches independently type or ask when Varsity.com invites them to describe a situation. Observe what context they volunteer, what they ask next, and where they expect to go for an answer or action. Use the findings to define what the CMS must store, what needs to be connected across brands or offerings, and which official Varsity pages search should surface.</p>
@@ -206,12 +206,13 @@
 <li><strong>Start with an assigned link.</strong> Pick the parent or coach path and set the participant’s activity and program. Assign the opening line and starting scenario before sharing the link. Tell participants to use sample names and leave out order details and other personal information.</li>
 <li><strong>Four situations.</strong> Participants read the situation, type a search, and try follow-ups or open official results. They can indicate whether they found what they needed and can skip a situation if they have no question. The next situation starts with an empty search.</li>
 <li><strong>One real need.</strong> After four situations, offer the open search screen to capture an upcoming need in the participant’s own words.</li>
-<li><strong>Collect and review.</strong> For preview review, download a sample session log. Before participant recruitment, choose an approved internal intake location. Participants can submit their downloaded log there, or the team can connect the prototype to approved central storage.</li>
+<li><strong>Collect and review.</strong> Once collection is enabled, search queries, link clicks, skips, and participant outcomes save automatically. Open the research workbook to filter the latest rows by audience or scenario.</li>
 </ol>
 <section id="research-log-and-analysis" class="level3">
 <h3>Research log and analysis</h3>
-<p>The review build keeps the log in the browser tab and downloads it as JSON. It records a random session ID, audience, activity, program, opening line, scenario order, exact queries, result IDs shown, link clicks, and the optional outcome. The visit to the official site is a handoff. The prototype can record the link click, and the participant can indicate whether they found what they needed.</p>
-<p>Keep one row per query for analysis, using <strong>session ID + attempt + scenario + query number</strong> to preserve the sequence. Tag each query by need and record whether its answer depends on an event, an offering, a policy or a live field. Track which required areas each audience completed so patterns aren’t based on a single path. Keep raw research logs in the approved intake location. Use GA4’s existing aggregate figures for baseline context.</p>
+<p>To enable this on the protected preview, a Netlify project admin sets a secret named <code>RESEARCH_REVIEW_KEY</code> (at least 24 characters) for the Deploy Previews context with Functions access, then redeploys the preview. Keep the key with the research reviewers. The prototype uses that key to protect workbook downloads and starts saving only when collection is configured.</p>
+<p>The research workbook includes a random session ID, audience, activity, program, opening line, scenario order, exact queries, result IDs shown, link clicks, and the optional outcome. The visit to the official site is a handoff. The prototype can record the link click, and the participant can indicate whether they found what they needed.</p>
+<p>Keep one row per query for analysis, using <strong>session ID + attempt + scenario + query number</strong> to preserve the sequence. Tag each query by need and record whether its answer depends on an event, an offering, a policy or a live field. Track which required areas each audience completed so patterns aren’t based on a single path. Filter the Run column to separate sample and research rows. Use GA4’s existing aggregate figures for baseline context.</p>
 </section>
 <section id="prototype-response-rules" class="level3">
 <h3>Prototype response rules</h3>

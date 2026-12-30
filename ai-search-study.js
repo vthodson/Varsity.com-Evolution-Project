@@ -102,13 +102,17 @@ const resultsWrap = byId("results-wrap");
 const results = byId("results");
 const outcome = byId("outcome");
 const nextTask = byId("next-task");
+const saveStatus = byId("save-status");
+const retrySave = byId("retry-save");
+const pending = new Map();
+const researchEndpoint = "/.netlify/functions/research-responses";
+let flushing = false;
 const roleFields = ["role", "sport", "program"];
 const opening = parameters.get("opening") === "looking" ? "What are you looking for?" : "How can we help?";
 const session = {
-  formatVersion: 1,
   id: window.crypto.randomUUID(),
   startedAt: new Date().toISOString(),
-  mode: "preview",
+  run: parameters.get("sample") === "1" ? "sample" : "research",
   opening,
   attempts: []
 };
@@ -129,7 +133,7 @@ function resetSearch() {
   context = {};
   searchInput.value = "";
   searchInput.setCustomValidity("");
-  searchInput.placeholder = "Enter your question";
+  searchInput.placeholder = "Ask a question or tell us what you need";
   byId("search-label").textContent = "Search Varsity.com";
   answer.hidden = true;
   resultsWrap.hidden = true;
@@ -144,7 +148,7 @@ function showTask() {
   const scenario = freeSearch
     ? { id: "free-search", area: "open-ended", prompt: "Think of something you actually need. Search for it the way you would on Varsity.com." }
     : attempt.tasks[taskIndex];
-  taskLog = { ...scenario, queries: [], outcome: null, advanced: false };
+  taskLog = { ...scenario, queries: [], outcome: null, advanced: false, revision: 0 };
   attempt.situations.push(taskLog);
   resetSearch();
   byId("task-title").textContent = freeSearch ? "Try your own search" : `Situation ${taskIndex + 1} of ${attempt.tasks.length}`;
@@ -162,6 +166,72 @@ function startAttempt() {
   showTask();
 }
 
+function queueSave() {
+  const position = taskIndex + 1;
+  const attemptNumber = session.attempts.length;
+  const key = `${attemptNumber}/${position}`;
+  const record = {
+    session: session.id,
+    attempt: attemptNumber,
+    position,
+    revision: ++taskLog.revision,
+    role: attempt.participant.role,
+    activity: attempt.participant.sport,
+    program: attempt.participant.program,
+    scenario: taskLog.id,
+    area: taskLog.area,
+    prompt: taskLog.prompt,
+    opening: session.opening,
+    run: session.run,
+    queries: taskLog.queries,
+    outcome: taskLog.outcome,
+    advanced: taskLog.advanced
+  };
+  pending.set(key, JSON.stringify(record));
+  void flushSaves();
+}
+
+async function flushSaves() {
+  if (flushing || !pending.size) return;
+  flushing = true;
+  retrySave.hidden = true;
+  saveStatus.textContent = "Saving response…";
+  try {
+    for (const [key, body] of pending) {
+      const response = await fetch(researchEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body,
+        keepalive: new TextEncoder().encode(body).length < 60000
+      });
+      if (response.status !== 204) {
+        const info = await response.json().catch(() => ({}));
+        throw Error(info.error || "Couldn’t save the response.");
+      }
+      if (pending.get(key) === body) pending.delete(key);
+    }
+  } catch (error) {
+    saveStatus.textContent = error.message || "Couldn’t save the response.";
+    retrySave.hidden = false;
+  } finally {
+    flushing = false;
+  }
+  if (!pending.size) {
+    saveStatus.textContent = "Response saved.";
+  } else if (retrySave.hidden) {
+    void flushSaves();
+  }
+}
+
+retrySave.addEventListener("click", flushSaves);
+window.addEventListener("online", flushSaves);
+window.addEventListener("pagehide", () => {
+  for (const body of pending.values()) {
+    const payload = new Blob([body], { type: "application/json" });
+    if (payload.size < 60000) navigator.sendBeacon(researchEndpoint, payload);
+  }
+});
+
 function createResult(result, turn) {
   const card = document.createElement("article");
   card.className = "result-card";
@@ -174,9 +244,13 @@ function createResult(result, turn) {
   link.target = "_blank";
   link.rel = "noopener";
   link.textContent = result.title;
-  link.addEventListener("click", () => turn.clicks.push({ id: result.id, url: result.url }));
+  function recordClick() {
+    turn.clicks.push({ id: result.id, url: result.url });
+    queueSave();
+  }
+  link.addEventListener("click", recordClick);
   link.addEventListener("auxclick", (event) => {
-    if (event.button === 1) turn.clicks.push({ id: result.id, url: result.url });
+    if (event.button === 1) recordClick();
   });
   heading.append(link);
   const detail = document.createElement("p");
@@ -204,6 +278,7 @@ byId("search-form").addEventListener("submit", (event) => {
     clicks: []
   };
   taskLog.queries.push(turn);
+  queueSave();
   byId("last-query").textContent = raw;
   byId("answer-text").textContent = match.summary;
   answer.hidden = false;
@@ -229,11 +304,15 @@ searchInput.addEventListener("keydown", (event) => {
   }
 });
 outcome.addEventListener("change", (event) => {
-  if (event.target.name === "outcome") taskLog.outcome = event.target.value;
+  if (event.target.name === "outcome") {
+    taskLog.outcome = event.target.value;
+    queueSave();
+  }
 });
 
 nextTask.addEventListener("click", () => {
   taskLog.advanced = true;
+  queueSave();
   taskIndex++;
   freeSearch = taskIndex >= attempt.tasks.length;
   showTask();
@@ -243,18 +322,6 @@ nextTask.addEventListener("click", () => {
 byId("apply-settings").addEventListener("click", () => {
   startAttempt();
   byId("task-title").focus();
-});
-
-byId("download-session").addEventListener("click", () => {
-  const file = new Blob([JSON.stringify(session, null, 2) + "\n"], { type: "application/json" });
-  const url = URL.createObjectURL(file);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = `varsity-search-session-${session.id}.json`;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
 byId("search-title").textContent = opening;
